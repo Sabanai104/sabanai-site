@@ -7,7 +7,94 @@ export const links = {
   cv: "/cv-gabriel-sabanai.pdf",
 };
 
+export type JobId = "zup" | "olx" | "pionira" | "medipreco";
+
+export type WorkLink = { kind: "web" | "appstore"; label: string; href: string };
+
+export type WorkMedia =
+  | { type: "phones"; caption: string; images: string[] }
+  | { type: "browser"; caption: string; url: string; image: string };
+
+export type WorkExtras = {
+  logo: string;
+  logoBg?: string;
+  /** Extra logos shown next to the main one, e.g. the client. */
+  partner?: { name: string; logo: string; logoBg?: string };
+  links: WorkLink[];
+  media: WorkMedia;
+};
+
+/** Language-independent visuals and links for each job. */
+export const work: Record<JobId, WorkExtras> = {
+  zup: {
+    logo: "/work/zup-icon.png",
+    partner: { name: "Porto", logo: "/work/porto-icon.jpg" },
+    links: [
+      { kind: "web", label: "zup.com.br", href: "https://zup.com.br/" },
+      {
+        kind: "appstore",
+        label: "Porto",
+        href: "https://apps.apple.com/br/app/porto-conta-digital-e-seguros/id1511026277",
+      },
+      { kind: "web", label: "portoseguro.com.br", href: "https://www.portoseguro.com.br/" },
+    ],
+    media: {
+      type: "phones",
+      caption: "Porto · iOS",
+      images: ["/work/porto-1.jpg", "/work/porto-2.jpg", "/work/porto-3.jpg"],
+    },
+  },
+  olx: {
+    logo: "/work/olx-icon.jpg",
+    links: [
+      { kind: "web", label: "olx.com.br", href: "https://www.olx.com.br/" },
+      {
+        kind: "appstore",
+        label: "OLX",
+        href: "https://apps.apple.com/br/app/olx-comprar-e-vender-online/id692808319",
+      },
+    ],
+    media: {
+      type: "phones",
+      caption: "OLX · iOS",
+      images: ["/work/olx-1.jpg", "/work/olx-2.jpg", "/work/olx-3.jpg"],
+    },
+  },
+  pionira: {
+    logo: "/work/pionira-icon.png",
+    logoBg: "#1a1410",
+    partner: { name: "Gino Terentim", logo: "/work/gino-icon.png" },
+    links: [
+      { kind: "web", label: "pionira.com.br", href: "https://pionira.com.br/" },
+      { kind: "web", label: "ginoterentim.com", href: "https://ginoterentim.com/" },
+    ],
+    media: {
+      type: "browser",
+      caption: "Plataforma Pionira",
+      url: "pionira.com.br",
+      image: "/work/pionira-web.jpg",
+    },
+  },
+  medipreco: {
+    logo: "/work/medipreco-icon.jpg",
+    links: [
+      { kind: "web", label: "medipreco.com.br", href: "https://www.medipreco.com.br/" },
+      {
+        kind: "appstore",
+        label: "Medipreço",
+        href: "https://apps.apple.com/br/app/medipre%C3%A7o/id1279759568",
+      },
+    ],
+    media: {
+      type: "phones",
+      caption: "Medipreço · iOS",
+      images: ["/work/medipreco-1.jpg", "/work/medipreco-2.jpg", "/work/medipreco-3.jpg"],
+    },
+  },
+};
+
 export type Job = {
+  id: JobId;
   period: string;
   role: string;
   company: string;
@@ -37,7 +124,14 @@ export type SiteContent = {
     ctaCv: string;
   };
   about: { eyebrow: string; title: string; paragraphs: string[]; stats: Stat[] };
-  experience: { eyebrow: string; title: string; present: string; jobs: Job[] };
+  experience: {
+    eyebrow: string;
+    title: string;
+    present: string;
+    clientLabel: string;
+    screenshotAlt: string;
+    jobs: Job[];
+  };
   education: {
     eyebrow: string;
     title: string;
@@ -147,10 +241,13 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: "Career",
       title: "Work experience",
       present: "Current",
+      clientLabel: "Client",
+      screenshotAlt: "Screenshot of",
       jobs: [
         {
           period: "Dec 2025 – Present",
           role: "Mobile Software Engineer II – iOS",
+          id: "zup",
           company: "ZUP Innovation",
           location: "Remote, Brazil",
           team: "Porto Seguro Pix team",
@@ -165,6 +262,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           period: "Mar 2023 – Dec 2025",
           role: "iOS Software Engineer II",
+          id: "olx",
           company: "OLX",
           location: "Remote, Brazil",
           team: "Home, Listing, Favorites and Coupons",
@@ -178,6 +276,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           period: "Nov 2022 – Oct 2024",
           role: "Software Engineer",
+          id: "pionira",
           company: "Pionira",
           location: "Remote, Brazil",
           team: "Gino Terentim Academy · Contract",
@@ -191,6 +290,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           period: "Jul 2021 – Jan 2022",
           role: "Mobile Software Engineer",
+          id: "medipreco",
           company: "Medipreço",
           location: "Brasília, Brazil",
           team: "Internship",
@@ -293,10 +393,13 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: "Carreira",
       title: "Experiência profissional",
       present: "Atual",
+      clientLabel: "Cliente",
+      screenshotAlt: "Captura de tela de",
       jobs: [
         {
           period: "Dez 2025 – Atual",
           role: "Mobile Software Engineer II – iOS",
+          id: "zup",
           company: "ZUP Innovation",
           location: "Remoto, Brasil",
           team: "Time de Pix do Porto Seguro",
@@ -311,6 +414,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           period: "Mar 2023 – Dez 2025",
           role: "iOS Software Engineer II",
+          id: "olx",
           company: "OLX",
           location: "Remoto, Brasil",
           team: "Home, Anúncios, Favoritos e Cupons",
@@ -324,6 +428,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           period: "Nov 2022 – Out 2024",
           role: "Engenheiro de Software",
+          id: "pionira",
           company: "Pionira",
           location: "Remoto, Brasil",
           team: "Gino Terentim Academy · Contrato",
@@ -337,6 +442,7 @@ export const content: Record<Lang, SiteContent> = {
         {
           period: "Jul 2021 – Jan 2022",
           role: "Mobile Software Engineer",
+          id: "medipreco",
           company: "Medipreço",
           location: "Brasília, Brasil",
           team: "Estágio",
