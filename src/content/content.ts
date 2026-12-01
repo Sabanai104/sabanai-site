@@ -227,12 +227,12 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: "About me",
       title: "Building mobile experiences that scale.",
       paragraphs: [
-        "iOS Software Engineer with 4+ years building high-traffic consumer apps. At ZUP Innovation I built Porto Seguro Bank's Pix payment service, now at 1M+ daily active users.",
+        "iOS Software Engineer with 4+ years building high-traffic consumer apps. At ZUP Innovation I built Porto Seguro Bank's Pix payment service, now averaging 500K+ daily active users.",
         "At OLX I rebuilt the home page of an app with 1M+ daily visitors and shipped Coupons and Favorites, helping drive a 5.3% buyer conversion rate. Strong in end-to-end feature ownership and test automation.",
       ],
       stats: [
         { value: "4+", label: "years of experience" },
-        { value: "1M+", label: "daily active users on Pix" },
+        { value: "500K+", label: "avg. daily active users on Pix" },
         { value: "1.5M+", label: "Pix key portability & claims" },
         { value: "5.3%", label: "buyer conversion rate" },
       ],
@@ -253,7 +253,7 @@ export const content: Record<Lang, SiteContent> = {
           team: "Porto Seguro Pix team",
           current: true,
           bullets: [
-            "Built the Pix service for Porto Seguro Bank, now serving 1M+ daily active users.",
+            "Built the Pix service for Porto Seguro Bank, now serving an average of 500K+ daily active users.",
             "Led development of Pix key portability and key claim, used 1.5M+ times to date.",
             "Implemented e2e and unit test suites, strengthening iOS platform stability.",
           ],
@@ -379,12 +379,12 @@ export const content: Record<Lang, SiteContent> = {
       eyebrow: "Sobre mim",
       title: "Criando experiências mobile que escalam.",
       paragraphs: [
-        "Engenheiro de Software iOS com mais de 4 anos de experiência em apps de alto tráfego. Na ZUP Innovation, desenvolvi o serviço de Pix do Porto Seguro Bank, que hoje atende mais de 1 milhão de usuários ativos diários.",
+        "Engenheiro de Software iOS com mais de 4 anos de experiência em apps de alto tráfego. Na ZUP Innovation, desenvolvi o serviço de Pix do Porto Seguro Bank, que hoje atende uma média de mais de 500 mil usuários ativos diários.",
         "Na OLX, reconstruí a home de um app com mais de 1 milhão de visitantes diários e lancei Cupons e Favoritos, contribuindo para uma taxa de conversão de compradores de 5,3%. Forte em ownership de features de ponta a ponta e automação de testes.",
       ],
       stats: [
         { value: "4+", label: "anos de experiência" },
-        { value: "1M+", label: "usuários ativos diários no Pix" },
+        { value: "500 mil+", label: "média de usuários ativos diários no Pix" },
         { value: "1,5M+", label: "portabilidades e reivindicações de chave Pix" },
         { value: "5,3%", label: "taxa de conversão de compradores" },
       ],
@@ -405,7 +405,7 @@ export const content: Record<Lang, SiteContent> = {
           team: "Time de Pix do Porto Seguro",
           current: true,
           bullets: [
-            "Desenvolvi o serviço de Pix do Porto Seguro Bank, que hoje atende mais de 1 milhão de usuários ativos diários.",
+            "Desenvolvi o serviço de Pix do Porto Seguro Bank, que hoje atende uma média de mais de 500 mil usuários ativos diários.",
             "Liderei o desenvolvimento de portabilidade e reivindicação de chaves Pix, utilizadas mais de 1,5 milhão de vezes.",
             "Implementei suítes de testes e2e e unitários, fortalecendo a estabilidade da plataforma iOS.",
           ],

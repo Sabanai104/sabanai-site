@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 const description =
-  "iOS Software Engineer with 4+ years building high-traffic consumer apps — Pix at Porto Seguro Bank (1M+ DAU) and OLX.";
+  "iOS Software Engineer with 4+ years building high-traffic consumer apps — Pix at Porto Seguro Bank (500K+ avg. DAU) and OLX.";
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`

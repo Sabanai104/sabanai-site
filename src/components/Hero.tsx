@@ -66,7 +66,7 @@ export function Hero() {
             />
           </div>
           <div className={`${styles.chip} ${styles.chipTop}`}>
-            <strong>1M+</strong>
+            <strong>500K+</strong>
             <span>DAU · Pix</span>
           </div>
           <div className={`${styles.chip} ${styles.chipBottom}`}>
