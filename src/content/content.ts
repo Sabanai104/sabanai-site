@@ -5,6 +5,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/gabrielsabanai/",
   github: "https://github.com/Sabanai104",
   cv: "/cv-gabriel-sabanai.pdf",
+  thesis: "/tcc/tcc-gabriel-sabanai-pionira.pdf",
 };
 
 export type JobId = "zup" | "olx" | "pionira" | "medipreco";
@@ -107,13 +108,22 @@ export type Job = {
 
 export type Stat = { value: string; label: string };
 
+export type HighlightKind = "hackathon" | "junior" | "research";
+
 export type SkillGroup = {
   title: string;
   items: { name: string; level: string }[];
 };
 
 export type SiteContent = {
-  nav: { about: string; experience: string; education: string; skills: string; contact: string };
+  nav: {
+    about: string;
+    experience: string;
+    education: string;
+    thesis: string;
+    skills: string;
+    contact: string;
+  };
   hero: {
     greeting: string;
     role: string;
@@ -143,7 +153,40 @@ export type SiteContent = {
     coursework: string[];
     notes: string[];
     highlightsTitle: string;
-    highlights: { period: string; title: string }[];
+    highlights: { kind: HighlightKind; period: string; title: string }[];
+    photos: { src: string; caption: string }[];
+    photoCredit: string;
+  };
+  thesis: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    meta: { label: string; value: string }[];
+    download: string;
+    downloadHint: string;
+    problemTitle: string;
+    problem: string[];
+    question: string;
+    beforeLabel: string;
+    beforeCaption: string;
+    afterLabel: string;
+    afterCaption: string;
+    objectivesTitle: string;
+    generalObjective: string;
+    objectives: string[];
+    doneLabel: string;
+    methodTitle: string;
+    method: string[];
+    resultsTitle: string;
+    resultsIntro: string;
+    nps: { title: string; caption: string; bars: { label: string; value: number }[] };
+    stats: { value: string; label: string }[];
+    attrakdiff: { title: string; caption: string; web: string; prod: string };
+    prototypeTitle: string;
+    prototypeCaption: string;
+    conclusionTitle: string;
+    conclusion: string;
+    imageCredit: string;
   };
   skills: { eyebrow: string; title: string; groups: SkillGroup[] };
   contact: {
@@ -210,6 +253,7 @@ export const content: Record<Lang, SiteContent> = {
       about: "About",
       experience: "Experience",
       education: "Education",
+      thesis: "Thesis",
       skills: "Skills",
       contact: "Contact",
     },
@@ -327,13 +371,103 @@ export const content: Record<Lang, SiteContent> = {
       ],
       highlightsTitle: "Extracurricular",
       highlights: [
-        { period: "2021", title: "Hackathon OLX 2021: 3rd Place" },
-        { period: "UnB", title: "Project Manager at the Junior Company Orc`estra Gamification" },
+        { kind: "hackathon", period: "2021", title: "Hackathon OLX 2021: 3rd Place" },
+        { kind: "junior", period: "UnB", title: "Project Manager at the Junior Company Orc`estra Gamification" },
         {
+          kind: "research",
           period: "UnB",
           title: "Institutional Scientific Initiation Program in Micro Frontends for Mobile Architecture",
         },
       ],
+      photos: [
+        { src: "/unb/unb-fga.jpg", caption: "Gama Campus (FGA)" },
+        { src: "/unb/unb-gama.jpg", caption: "FGA · Software Engineering" },
+        { src: "/unb/unb-icc.jpg", caption: "ICC · Darcy Ribeiro Campus" },
+      ],
+      photoCredit: "Photos: Universidade de Brasília, CC BY 2.0",
+    },
+    thesis: {
+      eyebrow: "Undergraduate thesis",
+      title: "Pionira Platform: a study on user experience, usability and responsiveness",
+      subtitle:
+        "How I turned a desktop-only gamified learning platform into a responsive mobile experience, and proved with real users that it is as good as desktop, or better.",
+      meta: [
+        { label: "University", value: "UnB · FCTE" },
+        { label: "Year", value: "2025" },
+        { label: "Advisor", value: "Prof. Dr. Maurício Serrano" },
+        { label: "Co-advisor", value: "Prof.ª Dr.ª Milene Serrano" },
+      ],
+      download: "Download thesis (PDF)",
+      downloadHint: "166 pages · in Portuguese · 27 MB",
+      problemTitle: "The problem",
+      problem: [
+        "Pionira is a free, gamified project-management learning platform by the Gino Terentim team, built at first with the Orc'estra junior company. Its first version was desktop-only: anyone opening it on a phone was blocked by a screen asking them to use a computer.",
+        "Google Analytics showed that 39.67% of the 1,966 users (708 people) had tried to access it from a smartphone and could not use it.",
+      ],
+      question: "By applying a responsive design, can we deliver an experience similar to or better than the web platform?",
+      beforeLabel: "Before",
+      beforeCaption: "Mobile access blocked",
+      afterLabel: "After",
+      afterCaption: "Responsive version in production, on an iPhone 15 Plus",
+      objectivesTitle: "Objectives",
+      generalObjective:
+        "Study and apply responsiveness, user experience and usability techniques and methods, and provide metrics to answer the research question.",
+      objectives: [
+        "Review the literature on responsiveness, mobile UX and usability",
+        "Identify literature-based metrics to assess usability",
+        "Plan the prototyping of the responsive pages",
+        "Prototype the pages in Figma",
+        "Run usability tests on the current web version",
+        "Measure the same metrics on the responsive prototype",
+        "Build the prototyped pages into the real platform",
+        "Measure the metrics on the responsive version in production",
+        "Analyse and document the results",
+      ],
+      doneLabel: "Achieved",
+      methodTitle: "Methods & tools",
+      method: [
+        "Action research",
+        "Case study",
+        "Persona & task flows",
+        "AttrakDiff",
+        "Likert scale",
+        "Net Promoter Score",
+        "Mobile UX patterns: Launcher, Tray, List",
+        "Scrum + Kanban",
+        "Git Flow + SemVer",
+        "Figma",
+        "React",
+        "Chakra UI",
+      ],
+      resultsTitle: "Results",
+      resultsIntro:
+        "The same 5 participants went through the same 12 flows in three test cycles: the desktop web version, the Figma responsive prototype and the responsive version in production (launched on May 12, 2025).",
+      nps: {
+        title: "Net Promoter Score (average)",
+        caption: "From neutral to promoter",
+        bars: [
+          { label: "Web (desktop)", value: 8.4 },
+          { label: "Prototype", value: 9.0 },
+          { label: "Production (mobile)", value: 9.6 },
+        ],
+      },
+      stats: [
+        { value: "+84%", label: "active users after launch (1,966 → 3,616)" },
+        { value: "1,296", label: "users now on mobile (35.84%)" },
+        { value: "+1.2", label: "NPS points vs. desktop" },
+      ],
+      attrakdiff: {
+        title: "AttrakDiff word pairs scoring ≥ 6 (of 18)",
+        caption: "Mobile in production beat desktop by a good margin",
+        web: "Web (desktop)",
+        prod: "Mobile in production",
+      },
+      prototypeTitle: "From prototype to production",
+      prototypeCaption: "High-fidelity responsive prototype in Figma using mobile UX patterns",
+      conclusionTitle: "Conclusion",
+      conclusion:
+        "A well-planned, tested responsive design delivered usability and user experience equal to or better than desktop. The remaining points of improvement are a less intrusive tutorial, clearer horizontal-scroll cues and mobile-first versions of the map screens.",
+      imageCredit: "Images: from the thesis (author's own).",
     },
     skills: {
       eyebrow: "Toolbox",
@@ -362,6 +496,7 @@ export const content: Record<Lang, SiteContent> = {
       about: "Sobre",
       experience: "Experiência",
       education: "Formação",
+      thesis: "TCC",
       skills: "Habilidades",
       contact: "Contato",
     },
@@ -479,13 +614,103 @@ export const content: Record<Lang, SiteContent> = {
       ],
       highlightsTitle: "Atividades extracurriculares",
       highlights: [
-        { period: "2021", title: "Hackathon OLX 2021: 3º lugar" },
-        { period: "UnB", title: "Gerente de Projetos na Empresa Júnior Orc`estra Gamification" },
+        { kind: "hackathon", period: "2021", title: "Hackathon OLX 2021: 3º lugar" },
+        { kind: "junior", period: "UnB", title: "Gerente de Projetos na Empresa Júnior Orc`estra Gamification" },
         {
+          kind: "research",
           period: "UnB",
           title: "Programa Institucional de Iniciação Científica em Micro Frontends para Arquitetura Mobile",
         },
       ],
+      photos: [
+        { src: "/unb/unb-fga.jpg", caption: "Campus Gama (FGA)" },
+        { src: "/unb/unb-gama.jpg", caption: "FGA · Engenharia de Software" },
+        { src: "/unb/unb-icc.jpg", caption: "ICC · Campus Darcy Ribeiro" },
+      ],
+      photoCredit: "Fotos: Universidade de Brasília, CC BY 2.0",
+    },
+    thesis: {
+      eyebrow: "Trabalho de Conclusão de Curso",
+      title: "Plataforma Pionira: estudo orientado à experiência de usuário, usabilidade e responsividade",
+      subtitle:
+        "Como transformei uma plataforma de ensino gamificada que só funcionava no desktop em uma experiência mobile responsiva, e comprovei com usuários reais que ela é tão boa quanto o desktop, ou melhor.",
+      meta: [
+        { label: "Universidade", value: "UnB · FCTE" },
+        { label: "Ano", value: "2025" },
+        { label: "Orientador", value: "Prof. Dr. Maurício Serrano" },
+        { label: "Coorientadora", value: "Prof.ª Dr.ª Milene Serrano" },
+      ],
+      download: "Baixar TCC (PDF)",
+      downloadHint: "166 páginas · 27 MB",
+      problemTitle: "O problema",
+      problem: [
+        "A Pionira é uma plataforma gratuita e gamificada de ensino de Gerenciamento de Projetos, da equipe Gino Terentim, desenvolvida inicialmente com a empresa júnior Orc'estra. A primeira versão era exclusiva para desktop: quem abria no celular era bloqueado por uma tela pedindo para usar um computador.",
+        "O Google Analytics mostrou que 39,67% dos 1.966 usuários (708 pessoas) tentaram acessar pelo smartphone e não conseguiram usar a plataforma.",
+      ],
+      question: "Ao aplicar um design responsivo, conseguimos ter uma experiência semelhante ou melhor à plataforma web?",
+      beforeLabel: "Antes",
+      beforeCaption: "Acesso mobile bloqueado",
+      afterLabel: "Depois",
+      afterCaption: "Versão responsiva em produção, em um iPhone 15 Plus",
+      objectivesTitle: "Objetivos",
+      generalObjective:
+        "Estudar e aplicar técnicas e metodologias de responsividade, experiência de usuário e usabilidade, fornecendo métricas para responder à questão de pesquisa.",
+      objectives: [
+        "Levantar o referencial teórico sobre responsividade, UX mobile e usabilidade",
+        "Identificar métricas, baseadas na literatura, para avaliar a usabilidade",
+        "Planejar a prototipação das páginas responsivas",
+        "Prototipar as páginas no Figma",
+        "Aplicar testes de usabilidade na versão web atual",
+        "Medir as mesmas métricas no protótipo responsivo",
+        "Desenvolver as páginas prototipadas na plataforma",
+        "Medir as métricas na versão responsiva em produção",
+        "Analisar e documentar os resultados",
+      ],
+      doneLabel: "Cumprido",
+      methodTitle: "Métodos e ferramentas",
+      method: [
+        "Pesquisa-ação",
+        "Estudo de caso",
+        "Persona e fluxos de tarefas",
+        "AttrakDiff",
+        "Escala Likert",
+        "Net Promoter Score",
+        "Padrões UX mobile: Launcher, Tray, List",
+        "Scrum + Kanban",
+        "Git Flow + SemVer",
+        "Figma",
+        "React",
+        "Chakra UI",
+      ],
+      resultsTitle: "Resultados",
+      resultsIntro:
+        "Os mesmos 5 participantes passaram pelos mesmos 12 fluxos em três ciclos de teste: a versão web no desktop, o protótipo responsivo no Figma e a versão responsiva em produção (lançada em 12 de maio de 2025).",
+      nps: {
+        title: "Net Promoter Score (média)",
+        caption: "De neutro para promotor",
+        bars: [
+          { label: "Web (desktop)", value: 8.4 },
+          { label: "Protótipo", value: 9.0 },
+          { label: "Produção (mobile)", value: 9.6 },
+        ],
+      },
+      stats: [
+        { value: "+84%", label: "usuários ativos após o lançamento (1.966 → 3.616)" },
+        { value: "1.296", label: "usuários agora no celular (35,84%)" },
+        { value: "+1,2", label: "ponto de NPS em relação ao desktop" },
+      ],
+      attrakdiff: {
+        title: "Pares do AttrakDiff com nota ≥ 6 (de 18)",
+        caption: "O mobile em produção superou o desktop com boa margem",
+        web: "Web (desktop)",
+        prod: "Mobile em produção",
+      },
+      prototypeTitle: "Do protótipo à produção",
+      prototypeCaption: "Protótipo responsivo de alta fidelidade no Figma, com padrões de UX mobile",
+      conclusionTitle: "Conclusão",
+      conclusion:
+        "Um design responsivo bem planejado e testado entregou usabilidade e experiência de usuário iguais ou melhores que no desktop. Os pontos de melhoria que ficaram são um tutorial menos invasivo, indicação mais clara do scroll horizontal e versões mobile-first das telas de mapa.",
+      imageCredit: "Imagens: do próprio TCC (autor).",
     },
     skills: {
       eyebrow: "Ferramentas",

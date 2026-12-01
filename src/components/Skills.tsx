@@ -8,7 +8,7 @@ export function Skills() {
   const { t } = useLang();
 
   return (
-    <section id="skills" className="section section-alt">
+    <section id="skills" className="section">
       <div className="container">
         <Reveal>
           <span className="eyebrow">{t.skills.eyebrow}</span>

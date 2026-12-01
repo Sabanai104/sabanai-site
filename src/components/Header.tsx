@@ -5,7 +5,7 @@ import { useLang, useTheme } from "@/providers/preferences";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 import styles from "./Header.module.css";
 
-const sections = ["about", "experience", "education", "skills", "contact"] as const;
+const sections = ["about", "experience", "education", "thesis", "skills", "contact"] as const;
 
 export function Header() {
   const { t, lang, toggleLang } = useLang();
